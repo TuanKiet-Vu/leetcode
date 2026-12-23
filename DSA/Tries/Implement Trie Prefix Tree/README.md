@@ -10,8 +10,8 @@ Implement a trie with operations to insert a word, search for a complete word, a
 
 ## Idea
 
-1. Store each character as an edge to a child node.
-2. Mark the final node of every inserted word.
+1. Store each character as an edge to a child node with the marker isEnd
+2. Traverse the trie for inserting word. If any character is in the trie, move on to the next; Otherwise, create a trie .
 3. Traverse the trie for `search` and `startsWith`; `search` also checks the final-node marker.
 
 ## Complexity
