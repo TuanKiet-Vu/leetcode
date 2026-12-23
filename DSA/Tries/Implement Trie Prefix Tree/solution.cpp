@@ -1,43 +1,51 @@
-class Trie {
-private:
-    struct Node {
-        Node* children[26] = {};
-        bool isWord = false;
-    };
+class Trie(object):
 
-    Node* root;
+    def __init__(self):
+        self.children = [None]*26
+        self.isEnd = False
 
-    Node* findNode(const string& text) {
-        Node* current = root;
-        for (char ch : text) {
-            int index = ch - 'a';
-            if (current->children[index] == nullptr) {
-                return nullptr;
-            }
-            current = current->children[index];
-        }
-        return current;
-    }
 
-public:
-    Trie() : root(new Node()) {}
+    def insert(self, word):
+        node = self
 
-    void insert(string word) {
-        Node* current = root;
-        for (char ch : word) {
-            int index = ch - 'a';
-            if (current->children[index] == nullptr) {
-                current->children[index] = new Node();
-            }
-            current = current->children[index];
-        }
-        current->isWord = true;
-    }
+        for char in word:
+            index = ord(char) - ord('a')
 
-    bool search(string word) {
-        Node* node = findNode(word);
-        return node != nullptr && node->isWord;
-    }
+            if node.children[index] is None:
+                node.children[index] = Trie()
+               
+            node = node.children[index]
+        node.isEnd = True
+        
+
+    def search(self, word):
+        node = self
+        for char in word:
+            index = ord(char) - ord('a')
+
+            if node.children[index] is None:
+                return False
+            node = node.children[index]
+        
+        return node.isEnd
+            
+                
+
+        
+
+    def startsWith(self, prefix):
+        node = self
+
+        for char in prefix:
+            index = ord(char) - ord('a')
+
+            if node.children[index] is None:
+                return False
+            node = node.children[index]
+
+        return True
+        
+
 
     bool startsWith(string prefix) {
         return findNode(prefix) != nullptr;
