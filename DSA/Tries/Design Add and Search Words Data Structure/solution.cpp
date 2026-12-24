@@ -1,47 +1,46 @@
-class WordDictionary {
-private:
-    struct Node {
-        Node* children[26] = {};
-        bool isWord = false;
-    };
+class WordDictionary(object):
 
-    Node* root;
+    def __init__(self):
+        self.children = [None]*26
+        self.isEnd = False
+        
 
-    bool searchFrom(const string& word, int position, Node* node) {
-        if (position == word.size()) {
-            return node->isWord;
-        }
+    def addWord(self, word):
+        root = self
 
-        char ch = word[position];
-        if (ch == '.') {
-            for (Node* child : node->children) {
-                if (child != nullptr && searchFrom(word, position + 1, child)) {
-                    return true;
-                }
-            }
-            return false;
-        }
+        for char in word:
+            index = ord(char) - ord('a')
 
-        Node* child = node->children[ch - 'a'];
-        return child != nullptr && searchFrom(word, position + 1, child);
-    }
+            if root.children[index] is None:
+                root.children[index] = WordDictionary()
+            
+            root = root.children[index]
 
-public:
-    WordDictionary() : root(new Node()) {}
+        root.isEnd = True
+        
 
-    void addWord(string word) {
-        Node* current = root;
-        for (char ch : word) {
-            int index = ch - 'a';
-            if (current->children[index] == nullptr) {
-                current->children[index] = new Node();
-            }
-            current = current->children[index];
-        }
-        current->isWord = true;
-    }
+    def search(self, word):
+        root = self
 
-    bool search(string word) {
-        return searchFrom(word, 0, root);
-    }
-};
+        for i in range(len(word)):
+            char = word[i]
+
+            if char == ".":
+                for child in root.children:
+                    if child is not None and child.search(word[i+1:]):
+                        return True
+                return False
+            
+            index = ord(char) - ord('a')
+            if root.children[index] is None:
+                return False
+            
+            root = root.children[index]
+
+        return root.isEnd
+
+
+# Your WordDictionary object will be instantiated and called as such:
+# obj = WordDictionary()
+# obj.addWord(word)
+# param_2 = obj.search(word)
